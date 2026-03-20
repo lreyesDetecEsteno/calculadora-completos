@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calculadora de Completos</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="page-shell">
@@ -18,14 +18,24 @@
 
       <div class="participants-wrap">
         <label for="participants" class="participants-label">Cantidad de participantes</label>
-        <input id="participants" class="participants-input" type="number" min="0" value="6" />
+        <input
+          id="participants"
+          class="participants-input"
+          type="number"
+          min="0"
+          value="6"
+        />
       </div>
     </section>
 
     <section class="complete-grid">
       <article class="complete-card">
         <div class="complete-image-box">
-          <img src="{{ url_for('static', filename='img/italiano.jpg') }}" alt="Completo italiano" class="complete-image" />
+          <img
+            src="img/italiano.jpg"
+            alt="Completo italiano"
+            class="complete-image"
+          />
           <div class="image-overlay"></div>
           <div class="complete-title">Italiano</div>
         </div>
@@ -33,16 +43,42 @@
         <div class="complete-controls">
           <label for="italianos" class="control-label">Cantidad</label>
           <div class="stepper">
-            <button type="button" class="stepper-btn" data-target="italianos" data-action="decrease">−</button>
-            <input id="italianos" class="stepper-input" type="number" min="0" value="12" />
-            <button type="button" class="stepper-btn" data-target="italianos" data-action="increase">+</button>
+            <button
+              type="button"
+              class="stepper-btn"
+              data-target="italianos"
+              data-action="decrease"
+            >
+              −
+            </button>
+
+            <input
+              id="italianos"
+              class="stepper-input"
+              type="number"
+              min="0"
+              value="12"
+            />
+
+            <button
+              type="button"
+              class="stepper-btn"
+              data-target="italianos"
+              data-action="increase"
+            >
+              +
+            </button>
           </div>
         </div>
       </article>
 
       <article class="complete-card">
         <div class="complete-image-box">
-          <img src="{{ url_for('static', filename='img/completo.jpg') }}" alt="Completo chileno" class="complete-image" />
+          <img
+            src="img/completo.jpg"
+            alt="Completo chileno"
+            class="complete-image"
+          />
           <div class="image-overlay"></div>
           <div class="complete-title">Completo</div>
         </div>
@@ -50,16 +86,42 @@
         <div class="complete-controls">
           <label for="completos" class="control-label">Cantidad</label>
           <div class="stepper">
-            <button type="button" class="stepper-btn" data-target="completos" data-action="decrease">−</button>
-            <input id="completos" class="stepper-input" type="number" min="0" value="6" />
-            <button type="button" class="stepper-btn" data-target="completos" data-action="increase">+</button>
+            <button
+              type="button"
+              class="stepper-btn"
+              data-target="completos"
+              data-action="decrease"
+            >
+              −
+            </button>
+
+            <input
+              id="completos"
+              class="stepper-input"
+              type="number"
+              min="0"
+              value="6"
+            />
+
+            <button
+              type="button"
+              class="stepper-btn"
+              data-target="completos"
+              data-action="increase"
+            >
+              +
+            </button>
           </div>
         </div>
       </article>
 
       <article class="complete-card">
         <div class="complete-image-box">
-          <img src="{{ url_for('static', filename='img/vienesa_queso.jpg') }}" alt="Vienesa con queso" class="complete-image" />
+          <img
+            src="img/vienesa_queso.jpg"
+            alt="Vienesa con queso"
+            class="complete-image"
+          />
           <div class="image-overlay"></div>
           <div class="complete-title">Vienesa con Queso</div>
         </div>
@@ -67,16 +129,40 @@
         <div class="complete-controls">
           <label for="vienesaQueso" class="control-label">Cantidad</label>
           <div class="stepper">
-            <button type="button" class="stepper-btn" data-target="vienesaQueso" data-action="decrease">−</button>
-            <input id="vienesaQueso" class="stepper-input" type="number" min="0" value="6" />
-            <button type="button" class="stepper-btn" data-target="vienesaQueso" data-action="increase">+</button>
+            <button
+              type="button"
+              class="stepper-btn"
+              data-target="vienesaQueso"
+              data-action="decrease"
+            >
+              −
+            </button>
+
+            <input
+              id="vienesaQueso"
+              class="stepper-input"
+              type="number"
+              min="0"
+              value="6"
+            />
+
+            <button
+              type="button"
+              class="stepper-btn"
+              data-target="vienesaQueso"
+              data-action="increase"
+            >
+              +
+            </button>
           </div>
         </div>
       </article>
     </section>
 
     <section class="cta-panel">
-      <button id="calculateBtn" class="calculate-btn">Calcular ingredientes</button>
+      <button id="calculateBtn" class="calculate-btn" type="button">
+        Calcular ingredientes
+      </button>
     </section>
 
     <section id="resultsSection" class="results-section hidden">
@@ -118,6 +204,6 @@
     </section>
   </main>
 
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="app.js"></script>
 </body>
 </html>
