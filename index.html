@@ -12,19 +12,46 @@
       <p class="eyebrow">Planificador de compra</p>
       <h1>Calculadora de Completos Chilenos</h1>
       <p class="hero-copy">
-        Ingresa la cantidad de participantes y cuántos completos necesitas de cada tipo.
-        Te mostraremos ingredientes y opciones de compra.
+        Ingresa la cantidad de participantes, elige el nivel de carga y define cuántos completos
+        necesitas de cada tipo. Te mostraremos ingredientes y opciones de compra.
       </p>
 
-      <div class="participants-wrap">
-        <label for="participants" class="participants-label">Cantidad de participantes</label>
-        <input
-          id="participants"
-          class="participants-input"
-          type="number"
-          min="0"
-          value="6"
-        />
+      <div class="hero-controls">
+        <div class="participants-wrap">
+          <label for="participants" class="participants-label">Cantidad de participantes</label>
+          <input
+            id="participants"
+            class="participants-input"
+            type="number"
+            min="0"
+            value="6"
+          />
+        </div>
+
+        <div class="level-wrap">
+          <label class="level-label">Nivel de carga</label>
+
+          <div class="level-selector" role="radiogroup" aria-label="Nivel de carga">
+            <label class="level-option">
+              <input type="radio" name="loadLevel" value="light" />
+              <span>Light</span>
+            </label>
+
+            <label class="level-option">
+              <input type="radio" name="loadLevel" value="normal" checked />
+              <span>Normal</span>
+            </label>
+
+            <label class="level-option">
+              <input type="radio" name="loadLevel" value="heavy" />
+              <span>Muy cargado</span>
+            </label>
+          </div>
+
+          <p id="levelDescription" class="level-description">
+            Balanceado y realista para la mayoría de los completos.
+          </p>
+        </div>
       </div>
     </section>
 

@@ -1,32 +1,113 @@
-const COMPLETE_TYPES = {
-  italiano: {
-    label: "Italiano",
-    ingredients: {
-      pan_hotdog_un: 1,
-      vienesa_un: 1,
-      tomate_g: 60,
-      palta_g: 70,
-      mayonesa_g: 20,
+const LOAD_LEVELS = {
+  light: {
+    label: "Light",
+    description: "Más liviano, con menos carga de ingredientes.",
+  },
+  normal: {
+    label: "Normal",
+    description: "Balanceado y realista para la mayoría de los completos.",
+  },
+  heavy: {
+    label: "Muy cargado",
+    description: "Estilo generoso, con bastante palta, tomate y toppings.",
+  },
+};
+
+const COMPLETE_RECIPES_BY_LEVEL = {
+  light: {
+    italiano: {
+      label: "Italiano",
+      ingredients: {
+        pan_hotdog_un: 1,
+        vienesa_un: 1,
+        tomate_g: 70,
+        palta_g: 80,
+        mayonesa_g: 20,
+      },
+    },
+    completo: {
+      label: "Completo",
+      ingredients: {
+        pan_hotdog_un: 1,
+        vienesa_un: 1,
+        tomate_g: 65,
+        chucrut_g: 40,
+        mayonesa_g: 20,
+        americana_g: 20,
+      },
+    },
+    vienesa_queso: {
+      label: "Vienesa con Queso",
+      ingredients: {
+        pan_hotdog_un: 1,
+        vienesa_un: 1,
+        queso_laminas_un: 1,
+        mayonesa_g: 10,
+      },
     },
   },
-  completo: {
-    label: "Completo",
-    ingredients: {
-      pan_hotdog_un: 1,
-      vienesa_un: 1,
-      tomate_g: 50,
-      chucrut_g: 40,
-      mayonesa_g: 20,
-      americana_g: 20,
+  normal: {
+    italiano: {
+      label: "Italiano",
+      ingredients: {
+        pan_hotdog_un: 1,
+        vienesa_un: 1,
+        tomate_g: 90,
+        palta_g: 110,
+        mayonesa_g: 25,
+      },
+    },
+    completo: {
+      label: "Completo",
+      ingredients: {
+        pan_hotdog_un: 1,
+        vienesa_un: 1,
+        tomate_g: 80,
+        chucrut_g: 55,
+        mayonesa_g: 25,
+        americana_g: 25,
+      },
+    },
+    vienesa_queso: {
+      label: "Vienesa con Queso",
+      ingredients: {
+        pan_hotdog_un: 1,
+        vienesa_un: 1,
+        queso_laminas_un: 2,
+        mayonesa_g: 15,
+      },
     },
   },
-  vienesa_queso: {
-    label: "Vienesa con Queso",
-    ingredients: {
-      pan_hotdog_un: 1,
-      vienesa_un: 1,
-      queso_laminas_un: 1,
-      mayonesa_g: 10,
+  heavy: {
+    italiano: {
+      label: "Italiano",
+      ingredients: {
+        pan_hotdog_un: 1,
+        vienesa_un: 1,
+        tomate_g: 110,
+        palta_g: 140,
+        mayonesa_g: 30,
+      },
+    },
+    completo: {
+      label: "Completo",
+      ingredients: {
+        pan_hotdog_un: 1,
+        vienesa_un: 1,
+        tomate_g: 95,
+        chucrut_g: 70,
+        mayonesa_g: 30,
+        americana_g: 30,
+      },
+    },
+    vienesa_queso: {
+      label: "Vienesa con Queso",
+      ingredients: {
+        pan_hotdog_un: 1,
+        vienesa_un: 1,
+        queso_laminas_un: 2,
+        mayonesa_g: 20,
+      },
     },
   },
 };
@@ -130,7 +211,29 @@ function formatIngredientAmount(item) {
   return `${item.amount} ${item.unit}`;
 }
 
-function computeTotals(participants, italianos, completos, vienesaQueso) {
+function getSelectedLoadLevel() {
+  const selected = document.querySelector('input[name="loadLevel"]:checked');
+  return selected ? selected.value : "normal";
+}
+
+function getRecipesForSelectedLevel() {
+  const level = getSelectedLoadLevel();
+  return COMPLETE_RECIPES_BY_LEVEL[level] || COMPLETE_RECIPES_BY_LEVEL.normal;
+}
+
+function updateLevelDescription() {
+  const description = document.getElementById("levelDescription");
+  const selectedLevel = getSelectedLoadLevel();
+  const levelData = LOAD_LEVELS[selectedLevel] || LOAD_LEVELS.normal;
+
+  if (description) {
+    description.textContent = levelData.description;
+  }
+}
+
+function computeTotals(participants, italianos, completos, vienesaQueso, loadLevel) {
+  const recipes = COMPLETE_RECIPES_BY_LEVEL[loadLevel] || COMPLETE_RECIPES_BY_LEVEL.normal;
+
   const totalsByComplete = {
     italiano: italianos,
     completo: completos,
@@ -140,7 +243,7 @@ function computeTotals(participants, italianos, completos, vienesaQueso) {
   const ingredientTotals = {};
 
   Object.entries(totalsByComplete).forEach(([completeType, totalCount]) => {
-    const recipe = COMPLETE_TYPES[completeType].ingredients;
+    const recipe = recipes[completeType].ingredients;
 
     Object.entries(recipe).forEach(([ingredientKey, amountPerUnit]) => {
       const currentValue = ingredientTotals[ingredientKey] || 0;
@@ -186,7 +289,7 @@ function computeTotals(participants, italianos, completos, vienesaQueso) {
   Object.entries(totalsByComplete).forEach(([key, value]) => {
     if (value > 0) {
       visibleTotalsByComplete[key] = {
-        label: COMPLETE_TYPES[key].label,
+        label: recipes[key].label,
         count: value,
       };
     }
@@ -195,6 +298,8 @@ function computeTotals(participants, italianos, completos, vienesaQueso) {
   return {
     total_people: participants,
     total_completos: totalCompletos,
+    load_level: loadLevel,
+    load_level_label: (LOAD_LEVELS[loadLevel] || LOAD_LEVELS.normal).label,
     completos_por_persona: completosPorPersona,
     totals_by_complete: visibleTotalsByComplete,
     ingredients,
@@ -247,7 +352,8 @@ function renderSummary(data) {
     </article>
 
     <article class="summary-card">
-      <span class="summary-label">Completos por persona</span>
+      <span class="summary-label">Nivel usado</span>
+      <strong class="summary-value">${data.load_level_label}</strong>
       <div class="summary-note">
         Italianos: <strong>${formatPerPersonValue(porPersona.italiano?.value || 0)}</strong><br>
         Completos: <strong>${formatPerPersonValue(porPersona.completo?.value || 0)}</strong><br>
@@ -315,8 +421,16 @@ function calculateIngredients() {
   const italianos = safeInt(document.getElementById("italianos")?.value);
   const completos = safeInt(document.getElementById("completos")?.value);
   const vienesaQueso = safeInt(document.getElementById("vienesaQueso")?.value);
+  const loadLevel = getSelectedLoadLevel();
 
-  const data = computeTotals(participants, italianos, completos, vienesaQueso);
+  const data = computeTotals(
+    participants,
+    italianos,
+    completos,
+    vienesaQueso,
+    loadLevel
+  );
+
   const resultsSection = document.getElementById("resultsSection");
 
   resultsSection.classList.remove("hidden");
@@ -360,8 +474,19 @@ function setupEnterToCalculate() {
   });
 }
 
+function setupLoadLevelSelector() {
+  const radios = document.querySelectorAll('input[name="loadLevel"]');
+
+  radios.forEach((radio) => {
+    radio.addEventListener("change", updateLevelDescription);
+  });
+
+  updateLevelDescription();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupSteppers();
   setupCalculateButton();
   setupEnterToCalculate();
+  setupLoadLevelSelector();
 });
