@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Completos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-panel">
+      <p class="eyebrow">Planificador de compra</p>
+      <h1>Calculadora de Completos Chilenos</h1>
+      <p class="hero-copy">
+        Ingresa la cantidad de participantes y cuántos completos necesitas de cada tipo.
+        Te mostraremos ingredientes y opciones de compra.
+      </p>
+
+      <div class="participants-wrap">
+        <label for="participants" class="participants-label">Cantidad de participantes</label>
+        <input id="participants" class="participants-input" type="number" min="0" value="6" />
+      </div>
+    </section>
+
+    <section class="complete-grid">
+      <article class="complete-card">
+        <div class="complete-image-box">
+          <img src="{{ url_for('static', filename='img/italiano.jpg') }}" alt="Completo italiano" class="complete-image" />
+          <div class="image-overlay"></div>
+          <div class="complete-title">Italiano</div>
+        </div>
+
+        <div class="complete-controls">
+          <label for="italianos" class="control-label">Cantidad</label>
+          <div class="stepper">
+            <button type="button" class="stepper-btn" data-target="italianos" data-action="decrease">−</button>
+            <input id="italianos" class="stepper-input" type="number" min="0" value="12" />
+            <button type="button" class="stepper-btn" data-target="italianos" data-action="increase">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="complete-card">
+        <div class="complete-image-box">
+          <img src="{{ url_for('static', filename='img/completo.jpg') }}" alt="Completo chileno" class="complete-image" />
+          <div class="image-overlay"></div>
+          <div class="complete-title">Completo</div>
+        </div>
+
+        <div class="complete-controls">
+          <label for="completos" class="control-label">Cantidad</label>
+          <div class="stepper">
+            <button type="button" class="stepper-btn" data-target="completos" data-action="decrease">−</button>
+            <input id="completos" class="stepper-input" type="number" min="0" value="6" />
+            <button type="button" class="stepper-btn" data-target="completos" data-action="increase">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="complete-card">
+        <div class="complete-image-box">
+          <img src="{{ url_for('static', filename='img/vienesa_queso.jpg') }}" alt="Vienesa con queso" class="complete-image" />
+          <div class="image-overlay"></div>
+          <div class="complete-title">Vienesa con Queso</div>
+        </div>
+
+        <div class="complete-controls">
+          <label for="vienesaQueso" class="control-label">Cantidad</label>
+          <div class="stepper">
+            <button type="button" class="stepper-btn" data-target="vienesaQueso" data-action="decrease">−</button>
+            <input id="vienesaQueso" class="stepper-input" type="number" min="0" value="6" />
+            <button type="button" class="stepper-btn" data-target="vienesaQueso" data-action="increase">+</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="cta-panel">
+      <button id="calculateBtn" class="calculate-btn">Calcular ingredientes</button>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden">
+      <div class="summary-grid" id="summaryCards"></div>
+
+      <div class="results-grid">
+        <article class="result-card">
+          <div class="card-header">
+            <h2>Totales por tipo</h2>
+          </div>
+          <div id="totalsByType" class="totals-list"></div>
+        </article>
+
+        <article class="result-card">
+          <div class="card-header">
+            <h2>Ingredientes</h2>
+          </div>
+          <div id="ingredientsList" class="ingredients-list"></div>
+        </article>
+      </div>
+
+      <div class="purchase-grid">
+        <article class="purchase-card">
+          <div class="card-header">
+            <h2>Comprar en Jumbo</h2>
+            <p>Links rápidos por ingrediente</p>
+          </div>
+          <div id="jumboLinks" class="shop-links-list"></div>
+        </article>
+
+        <article class="purchase-card">
+          <div class="card-header">
+            <h2>Comprar en Lider</h2>
+            <p>Links rápidos por ingrediente</p>
+          </div>
+          <div id="liderLinks" class="shop-links-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
